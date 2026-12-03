@@ -8,3 +8,8 @@ drwxr-xr-x 2 runner runner     4096 Dec  3 08:26 .
 drwxr-xr-x 3 runner runner     4096 Dec  3 08:24 ..
 -rw-r--r-- 1 runner runner      238 Dec  3 08:24 log.txt
 -rw-r--r-- 1 runner runner 18998022 Dec  3 08:26 trip-map-sat.mp4
+total 17248
+drwxr-xr-x 2 runner runner     4096 Dec  3 08:29 .
+drwxr-xr-x 3 runner runner     4096 Dec  3 08:27 ..
+-rw-r--r-- 1 runner runner      476 Dec  3 08:27 log.txt
+-rw-r--r-- 1 runner runner 17646647 Dec  3 08:29 trip-map-sat.mp4
