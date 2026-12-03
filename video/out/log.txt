@@ -1,0 +1,5 @@
+total 19356
+drwxr-xr-x 2 runner runner     4096 Dec  3 08:23 .
+drwxr-xr-x 3 runner runner     4096 Dec  3 08:21 ..
+-rw-r--r-- 1 runner runner        0 Dec  3 08:21 log.txt
+-rw-r--r-- 1 runner runner 19808516 Dec  3 08:23 trip-map-sat.mp4
