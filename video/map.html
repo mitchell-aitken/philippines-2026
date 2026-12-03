@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#06182c}
+#map{position:absolute;inset:0;background:#06182c}
+#ov{position:absolute;left:0;top:0;width:540px;height:960px;z-index:1000;pointer-events:none}
+.leaflet-control-container{display:none}
+.blue .base{filter:brightness(1.25) sepia(1) hue-rotate(172deg) saturate(3.2) contrast(1.05)}
+.blue .lbl{filter:sepia(1) hue-rotate(172deg) saturate(1.5) brightness(1.1);opacity:.85}
+.sat .base{filter:saturate(1.15) brightness(.92) contrast(1.05)}
+.sat .lbl{opacity:.75}
+</style></head>
+<body><div id="map"></div><canvas id="ov" width="1080" height="1920"></canvas>
+<script src="icons.js"></script>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'sat';
+document.body.className=V;
+const W=540,H=960,FOCUS_Y=470,FOCUS_H=640,FOCUS_W=450;
+const map=L.map('map',{zoomSnap:0,zoomControl:false,attributionControl:false,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,inertia:false,worldCopyJump:false}).setView([20,160],3);
+let layers=[];
+if(V==='sat'){
+ layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{detectRetina:true,maxNativeZoom:17,className:'base',keepBuffer:4}));
+ layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{className:'lbl',keepBuffer:4}));
+}else if(V==='blue'){
+ layers.push(L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}@2x.png',{className:'base',keepBuffer:4}));
+ layers.push(L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}@2x.png',{className:'lbl',keepBuffer:4}));
+}else{
+ layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',{detectRetina:true,maxNativeZoom:13,className:'base',keepBuffer:4}));
+ layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:13,className:'lbl',keepBuffer:4}));
+}
+layers.forEach(l=>l.addTo(map));
+window.tilesReady=()=>layers.every(l=>!l.isLoading());
+
+const cv=document.getElementById('ov'),g=cv.getContext('2d');g.scale(2,2);
+const R=Math.PI/180;
+const mercY=lat=>180/Math.PI*Math.log(Math.tan(Math.PI/4+lat*R/2));
+const imerc=y=>(2*Math.atan(Math.exp(y*R))-Math.PI/2)/R;
+const P=([lat,lon])=>[lon<0?lon+360:lon,mercY(lat)];
+const lerp=(a,b,s)=>a+(b-a)*s;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ss=x=>{x=clamp(x);return x*x*x*(x*(x*6-15)+10)};
+const eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+function gc(a,b,n=120){const toV=([la,lo])=>[Math.cos(la*R)*Math.cos(lo*R),Math.cos(la*R)*Math.sin(lo*R),Math.sin(la*R)];
+ const A=toV(a),B=toV(b);const d=Math.acos(A[0]*B[0]+A[1]*B[1]+A[2]*B[2]);const o=[];
+ for(let i=0;i<=n;i++){const f=i/n,s1=Math.sin((1-f)*d)/Math.sin(d),s2=Math.sin(f*d)/Math.sin(d);
+  const v=[s1*A[0]+s2*B[0],s1*A[1]+s2*B[1],s1*A[2]+s2*B[2]];
+  o.push([Math.atan2(v[2],Math.hypot(v[0],v[1]))/R,Math.atan2(v[1],v[0])/R]);}return o;}
+function arc(a,b,k=0.18,n=80){const A=P(a),B=P(b);const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;const dx=B[0]-A[0],dy=B[1]-A[1];
+ const cx=mx-dy*k,cy=my+dx*k;const o=[];for(let i=0;i<=n;i++){const t=i/n;o.push([(1-t)*(1-t)*A[0]+2*(1-t)*t*cx+t*t*B[0],(1-t)*(1-t)*A[1]+2*(1-t)*t*cy+t*t*B[1]]);}return o;}
+function smooth(pts,it=3){let p=pts.map(P);for(let k=0;k<it;k++){const o=[p[0]];for(let i=0;i<p.length-1;i++){const a=p[i],b=p[i+1];o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]]);}o.push(p[p.length-1]);p=o;}return p;}
+
+const L0={YYC:[51.131,-114.01],YVR:[49.194,-123.184],MNL:[14.509,121.02],TAG:[9.5665,123.775],ENI:[11.2025,119.4164],USU:[12.1215,120.1],CRK:[15.186,120.56],
+ PNG:[9.552,123.80],TBR:[9.647,123.857],TAR:[9.6872,123.9505],LOB:[9.637,124.03],CHH:[9.9167,124.1703],DAN:[10.0262,124.2309],NAP:[9.6125,123.7645],
+ ENT:[11.178,119.392],TA:[11.1655,119.3218],TC:[11.1495,119.2635],BF:[11.3345,119.5451],LIN:[11.4265,119.742],CUL:[11.72,119.97],NGY:[12.0094,119.871],
+ COR:[11.997,120.204],LAK:[11.9535,120.229],MAQ:[11.9708,120.2482],TUN:[12.06,120.15]};
+const Lc=L0;
+const C={fly:'#FFFFFF',boat:'#46D9F0',scooter:'#FCD116',car:'#FF8A3D'};
+const ICON={fly:'mdiAirplane',boat:'mdiSailBoat',scooter:'mdiMoped',car:'mdiCarSide'};
+const SEG=[
+ {m:'fly',t0:.6,t1:1.1,p:gc(Lc.YYC,Lc.YVR,30).map(P)},
+ {m:'fly',t0:1.15,t1:2.9,p:gc(Lc.YVR,Lc.MNL,160).map(P)},
+ {m:'fly',t0:3.25,t1:4.0,p:arc(Lc.MNL,Lc.TAG,-.2)},
+ {m:'scooter',t0:4.35,t1:6.0,p:smooth([Lc.PNG,Lc.TBR,Lc.TAR,Lc.LOB,[9.80,124.10],Lc.CHH,Lc.DAN,[9.95,124.20],[9.80,124.10],Lc.LOB,Lc.TAR,Lc.TBR,Lc.NAP,Lc.PNG],2)},
+ {m:'fly',t0:6.3,t1:7.0,p:arc(Lc.TAG,Lc.ENI,.2)},
+ {m:'boat',t0:7.35,t1:7.95,p:smooth([Lc.ENT,[11.17,119.35],Lc.TA,[11.14,119.29],Lc.TC,[11.16,119.31],[11.175,119.36],Lc.ENT],3)},
+ {m:'boat',t0:8.3,t1:9.85,p:smooth([Lc.ENT,[11.25,119.47],Lc.BF,[11.38,119.64],Lc.LIN,[11.6,119.87],Lc.CUL,[11.86,119.92],Lc.NGY,[11.95,119.98],[11.95,120.12],Lc.COR],3)},
+ {m:'boat',t0:10.1,t1:10.45,p:smooth([Lc.COR,[11.965,120.205],Lc.LAK,[11.985,120.222],Lc.COR],3)},
+ {m:'scooter',t0:10.5,t1:10.95,p:smooth([Lc.COR,Lc.MAQ,[12.01,120.19],Lc.TUN,[12.10,120.12],Lc.USU],2)},
+ {m:'fly',t0:11.2,t1:11.75,p:arc(Lc.USU,Lc.CRK,-.2)},
+ {m:'car',t0:11.8,t1:12.2,p:smooth([Lc.CRK,[14.95,120.68],[14.70,120.95],Lc.MNL],2)},
+ {m:'fly',t0:12.3,t1:13.75,p:gc(Lc.MNL,Lc.YVR,140).map(P).concat(gc(Lc.YVR,Lc.YYC,30).map(P))},
+];
+for(const s of SEG){const c=[0];for(let i=1;i<s.p.length;i++)c.push(c[i-1]+Math.hypot(s.p[i][0]-s.p[i-1][0],s.p[i][1]-s.p[i-1][1]));s.c=c;s.len=c[c.length-1];}
+const VIEWS=[
+ [0,0,[Lc.YYC,Lc.YVR,Lc.MNL,[52,170]],.85],
+ [2.75,3.35,[Lc.MNL,Lc.TAG,[13,118.5],[9,125.5]],1],
+ [4.0,4.45,[Lc.PNG,Lc.CHH,Lc.DAN,Lc.NAP,Lc.TAR],.8],
+ [6.0,6.45,[Lc.TAG,Lc.ENI,Lc.MNL],.85],
+ [6.95,7.4,[Lc.ENT,Lc.TC,Lc.TA,[11.21,119.4],[11.13,119.25]],.6],
+ [7.95,8.35,[Lc.ENT,Lc.BF,Lc.LIN,Lc.CUL,Lc.NGY,Lc.COR],.95],
+ [9.8,10.15,[Lc.COR,Lc.LAK,Lc.TUN,Lc.USU,Lc.MAQ],.8],
+ [10.9,11.3,[Lc.USU,Lc.CRK,Lc.MNL,Lc.COR],1],
+ [12.15,12.8,[Lc.YYC,Lc.YVR,Lc.MNL,[52,170]],.85],
+ [13.75,14.4,[Lc.MNL,Lc.CRK,Lc.TAG,Lc.ENI,Lc.USU,Lc.DAN,[8.6,123]],.95],
+];
+function fit(pts,k){const m=pts.map(P);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const[x,y]of m){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
+ const s=Math.min(FOCUS_W/(x1-x0||1),FOCUS_H/(y1-y0||1))*k;return{x:(x0+x1)/2,y:(y0+y1)/2,lz:Math.log(s)};}
+for(const v of VIEWS)v.cam=fit(v[2],v[3]);
+function cam(t){let cur=VIEWS[0].cam;for(let i=1;i<VIEWS.length;i++){const v=VIEWS[i];if(t<v[0])break;const s=eio((t-v[0])/(v[1]-v[0]));
+  const a=cur,b=v.cam;const dist=Math.hypot(b.x-a.x,b.y-a.y)*Math.exp(Math.min(a.lz,b.lz));const dip=Math.max(0,Math.log(dist/450))*Math.sin(Math.PI*s)*.6;
+  cur={x:lerp(a.x,b.x,ss(s)),y:lerp(a.y,b.y,ss(s)),lz:lerp(a.lz,b.lz,s)-dip};}
+ return cur;}
+
+let CAM;
+// screen coords from mercator-degree coords, consistent with Leaflet setView below
+const toS=([x,y])=>[W/2+(x-CAM.x)*CAM.s,FOCUS_Y-(y-CAM.y)*CAM.s];
+
+const ip={};for(const k in ICONS)ip[k]=new Path2D(ICONS[k]);
+function icon(name,x,y,size,rot,col,bg){g.save();g.translate(x,y);
+ g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=10;g.fillStyle=bg;g.beginPath();g.arc(0,0,size*.95,0,7);g.fill();g.shadowBlur=0;
+ g.lineWidth=2.5;g.strokeStyle='rgba(6,24,44,.9)';g.stroke();
+ g.rotate(rot);const k=size*1.15/24;g.scale(k,k);g.translate(-12,-12);g.fillStyle=col;g.fill(ip[name]);g.restore();}
+function segPath(s,p){const target=p*s.len;const o=[];let i=0;for(;i<s.p.length;i++){if(s.c[i]<=target)o.push(s.p[i]);else break;}
+ if(i<s.p.length&&i>0){const f=(target-s.c[i-1])/(s.c[i]-s.c[i-1]);o.push([lerp(s.p[i-1][0],s.p[i][0],f),lerp(s.p[i-1][1],s.p[i][1],f)]);}return o;}
+function stroke(pts,s){if(pts.length<2)return;g.beginPath();pts.forEach((q,i)=>{const[x,y]=toS(q);i?g.lineTo(x,y):g.moveTo(x,y);});
+ g.lineCap='round';g.lineJoin='round';
+ if(s.m==='fly'){g.setLineDash([1,8]);g.lineWidth=3.5;g.strokeStyle='rgba(255,255,255,.95)';g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=4;g.stroke();g.setLineDash([]);g.shadowBlur=0;}
+ else{g.lineWidth=6;g.strokeStyle='rgba(0,0,0,.3)';g.stroke();g.lineWidth=3.5;g.strokeStyle=C[s.m];g.shadowColor=C[s.m];g.shadowBlur=8;g.stroke();g.shadowBlur=0;}}
+const DOTS=[[Lc.YYC,0],[Lc.YVR,1.1],[Lc.MNL,2.9],[Lc.TAG,4.0],[Lc.LOB,4.7],[Lc.CHH,5.0],[Lc.DAN,5.25],[Lc.NAP,5.75],[Lc.ENT,7.0],[Lc.BF,8.5],[Lc.LIN,8.85],[Lc.CUL,9.25],[Lc.NGY,9.5],[Lc.COR,9.85],[Lc.LAK,10.25],[Lc.TUN,10.75],[Lc.USU,10.95],[Lc.CRK,11.75]];
+function dot(x,y,a){g.save();g.globalAlpha=a;g.fillStyle='#fff';g.beginPath();g.arc(x,y,5,0,7);g.fill();g.fillStyle='#CE1126';g.beginPath();g.arc(x,y,3,0,7);g.fill();g.restore();}
+
+window.setFrame=function(t){const cm=cam(t);CAM={x:cm.x,y:cm.y,s:Math.exp(cm.lz)};
+ // Leaflet: px per degree lon = 256*2^z/360 -> z
+ const z=Math.log2(CAM.s*360/256);
+ // center of the map container is H/2; our focus is FOCUS_Y -> shift center
+ const cy=CAM.y-(H/2-FOCUS_Y)/CAM.s;
+ map.setView([imerc(cy),CAM.x],z,{animate:false});
+ g.clearRect(0,0,W,H);
+ // soft vignette
+ const vg=g.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);vg.addColorStop(0,'rgba(4,16,32,0)');vg.addColorStop(1,'rgba(4,16,32,.55)');g.fillStyle=vg;g.fillRect(0,0,W,H);
+ for(const s of SEG){if(t<s.t0)continue;stroke(segPath(s,eio((t-s.t0)/(s.t1-s.t0))),s);}
+ for(const[ll,a0]of DOTS){const a=clamp((t-a0)/.2);if(a<=0)continue;const[x,y]=toS(P(ll));dot(x,y,a);}
+ for(const s of SEG){if(t<s.t0-.15||t>s.t1+.3)continue;const p=eio((t-s.t0)/(s.t1-s.t0));const pts=segPath(s,Math.max(p,.0005));const q=pts[pts.length-1];
+  const q0=pts[Math.max(0,pts.length-6)];const q1=s.p[Math.min(s.p.length-1,pts.length+4)];
+  const[ax,ay]=toS(p<.999?q:q0),[bx,by]=toS(p<.999?q1:q);let rot=0;if(s.m==='fly')rot=Math.atan2(by-ay,bx-ax)+Math.PI/2;
+  const flip=(s.m!=='fly'&&bx<ax);
+  const a=Math.min(clamp((t-s.t0+.15)/.15),clamp((s.t1+.3-t)/.25));const[x,y]=toS(q);g.save();g.globalAlpha=a;
+  const bg=s.m==='fly'?'#fff':C[s.m];
+  if(flip){g.translate(x,y);g.scale(-1,1);icon(ICON[s.m],0,0,17,rot,'#06182c',bg);}else icon(ICON[s.m],x,y,17,rot,'#06182c',bg);g.restore();}
+ if(t<.35){g.fillStyle=`rgba(4,16,32,${1-t/.35})`;g.fillRect(0,0,W,H);}
+};
+</script></body></html>

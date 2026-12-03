@@ -1,0 +1,19 @@
+name: Trip video
+on:
+  push:
+    branches: [trip-video]
+permissions:
+  contents: write
+jobs:
+  render:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright pillow && python -m playwright install --with-deps chromium
+      - run: |
+          MODE=$(cat video/MODE)
+          for v in $(cat video/VARIANTS); do python3 video/render.py $v $MODE; done
+      - run: |
+          git config user.name "Claude"; git config user.email "noreply@anthropic.com"
+          git add -f video/out && git commit -m "Render output [skip ci]" && git push
