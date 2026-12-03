@@ -13,7 +13,10 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install playwright pillow && python -m playwright install --with-deps chromium
       - run: |
           MODE=$(cat video/MODE)
-          for v in $(cat video/VARIANTS); do python3 video/render.py $v $MODE; done
-      - run: |
+          mkdir -p video/out
+          for v in $(cat video/VARIANTS); do python3 video/render.py $v $MODE 2>&1 | tee -a video/out/log.txt; done
+          ls -la video/out | tee -a video/out/log.txt
+      - if: always()
+        run: |
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
           git add -f video/out && git commit -m "Render output [skip ci]" && git push
