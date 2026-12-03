@@ -20,7 +20,7 @@ const W=540,H=960,FOCUS_Y=470,FOCUS_H=640,FOCUS_W=450;
 const map=L.map('map',{zoomSnap:0,zoomControl:false,attributionControl:false,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,inertia:false,worldCopyJump:false}).setView([20,160],3);
 let layers=[];
 if(V==='sat'){
- layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{detectRetina:true,maxNativeZoom:17,className:'base',keepBuffer:4}));
+ layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{detectRetina:true,maxNativeZoom:11,className:'base',keepBuffer:4}));
  layers.push(L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{className:'lbl',keepBuffer:4}));
 }else if(V==='blue'){
  layers.push(L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}@2x.png',{className:'base',keepBuffer:4}));
