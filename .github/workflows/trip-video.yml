@@ -4,19 +4,43 @@ on:
     branches: [trip-video]
 permissions:
   contents: write
+concurrency:
+  group: trip-video
+  cancel-in-progress: true
 jobs:
-  render:
+  shard:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          N=$(cat video/FRAMES); P=${{ matrix.part }}; S=$(( (N+7)/8 ))
+          A=$(( P*S )); B=$(( (P+1)*S )); [ $B -gt $N ] && B=$N
+          python3 video/shard.py $(cat video/PAGE) $A $B frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: frames
+  encode:
+    needs: shard
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install playwright pillow && python -m playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
       - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          ls frames | wc -l
           mkdir -p video/out
-          export PAGE=$(cat video/PAGE); export FRAMES=$(cat video/FRAMES 2>/dev/null || echo 450)
-          for m in $(cat video/MODE); do for v in $(cat video/VARIANTS); do python3 video/render.py $v $m 2>&1 | tee -a video/out/log.txt; done; done
-          ls -la video/out | tee -a video/out/log.txt
-      - if: always()
-        run: |
+          ffmpeg -y -loglevel error -framerate 30 -i frames/f%04d.jpg -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -movflags +faststart video/out/trip-map-$(cat video/VARIANTS).mp4
           git config user.name "Claude"; git config user.email "noreply@anthropic.com"
           git add -f video/out && git commit -m "Render output [skip ci]" && git push
