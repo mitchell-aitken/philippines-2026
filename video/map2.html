@@ -110,6 +110,8 @@ window.setFrame=function(t){const cm=cam(t);CAM={x:cm.x,y:cm.y,s:Math.exp(cm.lz)
  const z=Math.log2(CAM.s*360/512);const cy=CAM.y-(H/2-FOCUS_Y)/CAM.s;let lng=CAM.x;while(lng>180)lng-=360;
  const done=new Promise(res=>{let ok=false;const f=()=>{if(!ok){ok=true;res();}};map.once('idle',f);setTimeout(f,12000);});
  map.jumpTo({center:[lng,imerc(cy)],zoom:z});map.triggerRepaint();
+ // MapLibre clamps the view near the poles when zoomed out: sync the overlay to the real view
+ {const c=map.getCenter(),zz=map.getZoom();CAM.s=512*Math.pow(2,zz)/360;let cx=c.lng;while(cx<CAM.x-180)cx+=360;while(cx>CAM.x+180)cx-=360;CAM.x=cx;CAM.y=mercY(c.lat)+(H/2-FOCUS_Y)/CAM.s;}
  g.clearRect(0,0,W,H);
  const vg=g.createRadialGradient(W/2,H*.48,H*.2,W/2,H/2,H*.78);vg.addColorStop(0,'rgba(3,10,26,0)');vg.addColorStop(1,'rgba(3,10,26,.6)');g.fillStyle=vg;g.fillRect(0,0,W,H);
  for(const s of SEG){if(t<s.t0)continue;stroke(segPath(s,prog(s,t)),s);}

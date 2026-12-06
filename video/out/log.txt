@@ -1,5 +1,0 @@
-total 5992
-drwxr-xr-x 2 runner runner    4096 Dec  6 02:14 .
-drwxr-xr-x 3 runner runner    4096 Dec  6 02:10 ..
--rw-r--r-- 1 runner runner       0 Dec  6 02:10 log.txt
--rw-r--r-- 1 runner runner 6125031 Dec  6 02:14 trip-map-navy.mp4
