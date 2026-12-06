@@ -13,10 +13,26 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: print('ERR', e))
     pg.goto(f'http://localhost:8800/{os.environ.get("PAGE","map.html")}?v={variant}', wait_until='networkidle')
     pg.wait_for_function('window.ready===true', timeout=60000)
+    def openpage():
+        pg = b.new_page(viewport={'width': 540, 'height': 960}, device_scale_factor=2)
+        pg.on('pageerror', lambda e: print('ERR', e))
+        pg.goto(f'http://localhost:8800/{os.environ.get("PAGE","map.html")}?v={variant}', wait_until='networkidle')
+        pg.wait_for_function('window.ready===true', timeout=90000)
+        return pg
     for i, t in enumerate(times):
-        pg.evaluate(f'setFrame({t})')
-        pg.wait_for_timeout(30 if mode == 'full' else 600)
-        pg.screenshot(path=f'{fd}/f{i:04d}.jpg', type='jpeg', quality=92)
+        for attempt in range(4):
+            try:
+                pg.evaluate(f'setFrame({t})')
+                pg.wait_for_timeout(30 if mode == 'full' else 600)
+                pg.screenshot(path=f'{fd}/f{i:04d}.jpg', type='jpeg', quality=92, timeout=90000)
+                break
+            except Exception as e:
+                print('retry', i, attempt, str(e)[:120], flush=True)
+                try: pg.close()
+                except Exception: pass
+                pg = openpage()
+        else:
+            raise SystemExit(f'frame {i} failed')
     b.close()
 if mode == 'full':
     tmp = os.path.join(out, f'tmp-{variant}.mp4')
