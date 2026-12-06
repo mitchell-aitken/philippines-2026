@@ -13,6 +13,7 @@ html,body{margin:0;width:540px;height:960px;overflow:hidden;background:#020814}
 <script src="icons.js"></script>
 <script>
 const W=540,H=960;
+const cv=document.getElementById('ov'),g=cv.getContext('2d');g.scale(2,2);
 const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[-114,51],zoom:3,interactive:false,attributionControl:false,fadeDuration:0,pixelRatio:2,maxPitch:70,renderWorldCopies:true});
 const OCEAN='#061a38',LAND='#123a66',LAND2='#16467a';
 function sp(id,k,v){try{map.setPaintProperty(id,k,v)}catch(e){}}
