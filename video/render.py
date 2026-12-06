@@ -7,15 +7,14 @@ fd = os.path.join(out, f'frames-{variant}'); os.makedirs(fd, exist_ok=True)
 times = [i/30 for i in range(450)] if mode == 'full' else [0.9, 2.2, 3.7, 4.8, 5.6, 7.6, 9.0, 10.3, 11.5, 13.0, 14.0, 14.9]
 subprocess.Popen(['python3', '-m', 'http.server', '8800'], cwd=here, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
 with sync_playwright() as p:
-    b = p.chromium.launch()
+    b = p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl'])
     pg = b.new_page(viewport={'width': 540, 'height': 960}, device_scale_factor=2)
     pg.on('pageerror', lambda e: print('ERR', e))
-    pg.goto(f'http://localhost:8800/map.html?v={variant}', wait_until='networkidle')
+    pg.goto(f'http://localhost:8800/{os.environ.get("PAGE","map.html")}?v={variant}', wait_until='networkidle')
+    pg.wait_for_function('window.ready===true', timeout=60000)
     for i, t in enumerate(times):
         pg.evaluate(f'setFrame({t})')
-        try: pg.wait_for_function('tilesReady()', timeout=15000)
-        except Exception: print('tile timeout', t)
-        pg.wait_for_timeout(40 if mode == 'full' else 400)
+        pg.wait_for_timeout(30 if mode == 'full' else 300)
         pg.screenshot(path=f'{fd}/f{i:04d}.jpg', type='jpeg', quality=92)
     b.close()
 if mode == 'full':
