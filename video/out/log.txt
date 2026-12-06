@@ -43,3 +43,8 @@ drwxr-xr-x 3 runner runner 4096 Dec  6 21:53 .
 drwxr-xr-x 3 runner runner 4096 Dec  6 21:53 ..
 drwxr-xr-x 2 runner runner 4096 Dec  6 21:53 frames-globe
 -rw-r--r-- 1 runner runner 2221 Dec  6 21:53 log.txt
+total 212
+drwxr-xr-x 2 runner runner   4096 Dec  6 21:58 .
+drwxr-xr-x 3 runner runner   4096 Dec  6 21:54 ..
+-rw-r--r-- 1 runner runner   2436 Dec  6 21:54 log.txt
+-rw-r--r-- 1 runner runner 201255 Dec  6 21:58 sheet-globe.jpg
