@@ -1,6 +1,0 @@
-total 6044
-drwxr-xr-x 2 runner runner    4096 Dec  6 02:08 .
-drwxr-xr-x 3 runner runner    4096 Dec  6 02:03 ..
--rw-r--r-- 1 runner runner       0 Dec  6 02:03 log.txt
--rw-r--r-- 1 runner runner  150188 Dec  6 02:03 sheet-navy.jpg
--rw-r--r-- 1 runner runner 6028505 Dec  6 02:08 trip-map-navy.mp4
