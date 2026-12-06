@@ -13,7 +13,7 @@ jobs:
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install playwright pillow && python -m playwright install --with-deps chromium
       - run: |
           mkdir -p video/out
-          export PAGE=$(cat video/PAGE)
+          export PAGE=$(cat video/PAGE); export FRAMES=$(cat video/FRAMES 2>/dev/null || echo 450)
           for m in $(cat video/MODE); do for v in $(cat video/VARIANTS); do python3 video/render.py $v $m 2>&1 | tee -a video/out/log.txt; done; done
           ls -la video/out | tee -a video/out/log.txt
       - if: always()

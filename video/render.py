@@ -4,7 +4,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 variant, mode = sys.argv[1], sys.argv[2]   # mode: sheet | full
 out = os.path.join(here, 'out'); os.makedirs(out, exist_ok=True)
 fd = os.path.join(out, f'frames-{variant}'); os.makedirs(fd, exist_ok=True)
-times = [i/30 for i in range(450)] if mode == 'full' else [0.9, 2.2, 3.7, 4.8, 5.6, 7.6, 9.0, 10.3, 11.5, 13.0, 14.0, 14.9]
+N=int(os.environ.get('FRAMES','450'))
+times = [i/30 for i in range(N)] if mode == 'full' else [0.2, 1.0, 2.0, 2.9, 3.7, 5.2, 7.6, 9.0, 10.5, 12.0, 13.1, 15.5]
 subprocess.Popen(['python3', '-m', 'http.server', '8800'], cwd=here, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1.5)
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl'])
@@ -14,7 +15,7 @@ with sync_playwright() as p:
     pg.wait_for_function('window.ready===true', timeout=60000)
     for i, t in enumerate(times):
         pg.evaluate(f'setFrame({t})')
-        pg.wait_for_timeout(30 if mode == 'full' else 300)
+        pg.wait_for_timeout(30 if mode == 'full' else 600)
         pg.screenshot(path=f'{fd}/f{i:04d}.jpg', type='jpeg', quality=92)
     b.close()
 if mode == 'full':
