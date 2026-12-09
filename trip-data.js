@@ -52,10 +52,9 @@ const DAYS = [
       ["05:30", "Land Manila T1, walk to T3"],
       ["09:50", "5J 617 → Panglao, lands 11:35"],
     ],
-    ideas: ["Beach after check-in"],
     move: "5J 617 · booked",
     stay: "pgl",
-    tip: "Get a SIM (Globe or Smart) at the airport.",
+    tip: "",
     photos: [["Panglao", "Panglao Island Bohol beach"]]  // [label, image search]
   },
   {
@@ -66,10 +65,9 @@ const DAYS = [
     title: "Tarsiers & Loboc River",
     lede: "",
     plan: [],
-    ideas: ["Tarsier Sanctuary, Corella", "Kayak or SUP the Loboc River", "Sunset on Panglao"],
     move: "Scooter · under 1 h",
     stay: "pgl",
-    tip: "Use the Corella sanctuary. No flash.",
+    tip: "",
     photos: [["Tarsiers", "Philippine tarsier Corella sanctuary"], ["Loboc River", "Loboc River Bohol paddle"]]  // [label, image search]
   },
   {
@@ -80,10 +78,9 @@ const DAYS = [
     title: "Chocolate Hills",
     lede: "",
     plan: [],
-    ideas: ["Chocolate Hills viewpoint, early to beat the buses", "ATV ride", "Bilar mahogany forest"],
     move: "Scooter · 1 h 45 m each way",
     stay: "pgl",
-    tip: "Hotels can rent scooters.",
+    tip: "",
     photos: [["Chocolate Hills", "Chocolate Hills Bohol"], ["Chocolate Hills ATV", "Chocolate Hills ATV ride"], ["Bilar forest", "Bilar man-made forest Bohol"]]  // [label, image search]
   },
   {
@@ -94,7 +91,6 @@ const DAYS = [
     title: "EAT Danao adventure park",
     lede: "",
     plan: [],
-    ideas: ["The Plunge canyon swing", "Zipline and sky ride", "River kayak or caving"],
     move: "Scooter · 2 h each way",
     stay: "pgl",
     tip: "",
@@ -108,10 +104,9 @@ const DAYS = [
     title: "Napaling sardine run",
     lede: "",
     plan: [],
-    ideas: ["Snorkel the Napaling sardine run, early", "Swim in Hinagdanan Cave"],
     move: "Scooter · 15 min",
     stay: "pgl",
-    tip: "₱300 entry with guide. Bring a mask.",
+    tip: "",
     photos: [["Napaling sardine run", "Napaling Reef sardine run Panglao"], ["Hinagdanan Cave", "Hinagdanan Cave Panglao"]]  // [label, image search]
   },
   {
@@ -125,7 +120,6 @@ const DAYS = [
       ["08:30", "Panglao airport (TAG)"],
       ["10:30", "DG 6886 → El Nido, lands 12:15"],
     ],
-    ideas: ["Sunset at Las Cabanas Beach"],
     move: "DG 6886 · booked",
     stay: "eni",
     tip: "",
@@ -139,10 +133,9 @@ const DAYS = [
     title: "Tour A: lagoons",
     lede: "",
     plan: [],
-    ideas: ["Tour A: Big and Small Lagoon, Secret Lagoon, Shimizu"],
     move: "Boat tour",
     stay: "eni",
-    tip: "Go early to beat the crowds.",
+    tip: "",
     photos: [["Big Lagoon", "El Nido Big Lagoon kayak"], ["Small Lagoon", "El Nido Small Lagoon"]]  // [label, image search]
   },
   {
@@ -153,10 +146,9 @@ const DAYS = [
     title: "Taraw Cliff climb",
     lede: "",
     plan: [],
-    ideas: ["Taraw Cliff climb, guided, about 1 h up", "Kayak to Cadlao Island"],
     move: "Walk from town",
     stay: "eni",
-    tip: "Wear proper shoes. The rock is sharp.",
+    tip: "",
     photos: [["Taraw Cliff", "Taraw Cliff El Nido view"], ["Cadlao Island", "Cadlao Island El Nido kayak"], ["Las Cabanas", "Las Cabanas beach El Nido sunset"]]  // [label, image search]
   },
   {
@@ -169,10 +161,9 @@ const DAYS = [
     plan: [
       ["18:00", "TAO briefing, office in Corong-Corong"],
     ],
-    ideas: ["Tour C: Hidden Beach, Matinloc Shrine, Secret Beach, Helicopter Island"],
     move: "Boat tour · 8 am – 5 pm",
     stay: "eni",
-    tip: "Pack a small bag for TAO; big bags ride in the hold.",
+    tip: "",
     photos: [["Hidden Beach", "Hidden Beach El Nido Matinloc"], ["Matinloc Shrine", "Matinloc Shrine viewpoint El Nido"], ["Helicopter Island", "Helicopter Island El Nido"]]  // [label, image search]
   },
   {
@@ -190,7 +181,7 @@ const DAYS = [
     ],
     move: "TAO van + boat",
     stay: null,
-    tip: "Little power at camp: bring a headlamp.",
+    tip: "",
     photos: [["TAO expedition", "TAO Philippines expedition boat"], ["TAO Beach Farm", "TAO Beach Farm San Fernando El Nido"]]  // [label, image search]
   },
   {
@@ -206,7 +197,7 @@ const DAYS = [
     ],
     move: "TAO boat",
     stay: null,
-    tip: "Clearest water of the trip.",
+    tip: "",
     photos: [["Linapacan", "Linapacan Palawan islands"], ["TAO basecamp", "TAO Philippines basecamp huts"]]  // [label, image search]
   },
   {
@@ -223,7 +214,7 @@ const DAYS = [
     ],
     move: "TAO boat",
     stay: null,
-    tip: "Camp location is approximate; TAO doesn't publish it.",
+    tip: "",
     photos: [["Culion", "Culion island Palawan"]]  // [label, image search]
   },
   {
@@ -252,7 +243,6 @@ const DAYS = [
     plan: [
       ["~12:00", "TAO lands in Coron town"],
     ],
-    ideas: ["Sunset up Mt Tapyas, 721 steps", "Maquinit Hot Springs"],
     move: "TAO boat, then scooter",
     stay: "crn",
     tip: "",
@@ -266,10 +256,9 @@ const DAYS = [
     title: "Coron Island lakes",
     lede: "",
     plan: [],
-    ideas: ["Kayangan Lake viewpoint", "Twin Lagoon", "Barracuda Lake"],
     move: "Boat tour",
     stay: "crn",
-    tip: "Take the earliest boat.",
+    tip: "",
     photos: [["Kayangan Lake", "Kayangan Lake Coron viewpoint"], ["Twin Lagoon", "Twin Lagoon Coron"], ["Barracuda Lake", "Barracuda Lake Coron"]]  // [label, image search]
   },
   {
@@ -280,10 +269,9 @@ const DAYS = [
     title: "Mt Tundalara hike",
     lede: "",
     plan: [],
-    ideas: ["Mt Tundalara guided hike, 3–5 h, start early", "Last soak at Maquinit"],
     move: "Scooter to the trailhead",
     stay: "crn",
-    tip: "Book the 06:15 airport van.",
+    tip: "",
     photos: [["Mt Tundalara", "Mt Tundalara Coron hike"], ["Coron town", "Coron Palawan town view"]]  // [label, image search]
   },
   {
@@ -669,3 +657,12 @@ const stayText = (key, d) => {
   const s = STAYS[key];
   return s.name ? s.name : `Not booked yet · ${s.area}`;
 };
+
+// Ideas per place, shown on every day we sleep there
+const IDEAS = {
+  panglao: ["Alona Beach", "Sunset on Panglao", "Snorkel the Napaling sardine run, early", "Swim in Hinagdanan Cave"],
+  loboc: ["Tarsier Sanctuary, Corella", "Kayak or SUP the Loboc River", "Chocolate Hills viewpoint, early", "ATV ride at the Chocolate Hills", "Bilar mahogany forest", "EAT Danao: The Plunge canyon swing", "EAT Danao: zipline and sky ride", "EAT Danao: river kayak or caving"],
+  "el-nido": ["Sunset at Las Cabanas Beach", "Tour A: Big and Small Lagoon, Secret Lagoon, Shimizu", "Tour C: Hidden Beach, Matinloc Shrine, Secret Beach, Helicopter Island", "Taraw Cliff climb, guided", "Kayak to Cadlao Island"],
+  coron: ["Sunset up Mt Tapyas, 721 steps", "Maquinit Hot Springs", "Kayangan Lake viewpoint", "Twin Lagoon", "Barracuda Lake", "Mt Tundalara guided hike, 3–5 h"],
+};
+const ideasFor = d => { const b = accomFor(d); return b ? (IDEAS[b.id.replace(/-\d+$/, "")] || []) : []; };

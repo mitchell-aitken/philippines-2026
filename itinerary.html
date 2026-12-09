@@ -220,9 +220,8 @@ LEGS.forEach(leg => {
         <div>
           <h3>${esc(d.title)}</h3>
           ${d.lede ? `<p class="lede">${esc(d.lede)}</p>` : ""}
-          <ul class="plan">${d.plan.map(([w, t]) => `<li><span>${esc(w)}</span><div>${esc(t)}</div></li>`).join("")}${(d.ideas || []).length ? `<li class="ideas"><span>Ideas</span><div>${d.ideas.map(t => `<div>${esc(t)}</div>`).join("")}</div></li>` : ""}</ul>
+          <ul class="plan">${d.plan.map(([w, t]) => `<li><span>${esc(w)}</span><div>${esc(t)}</div></li>`).join("")}${(I => I.length ? `<li class="ideas"><span>Ideas</span><div>${I.map(t => `<div>${esc(t)}</div>`).join("")}</div></li>` : "")(ideasFor(d))}</ul>
           <div class="meta"><span class="chip">${ICON_MOVE}${esc(d.move)}</span></div>
-          ${d.tip ? `<p class="tip">${esc(d.tip)}</p>` : ""}
           ${picsHTML(d)}
           <div class="row">
             ${photosHTML(d)}
