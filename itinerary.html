@@ -68,6 +68,7 @@
   .lede{margin:0 0 14px;color:var(--ink-2);max-width:62ch}
   .plan{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:7px}
   .plan li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;font-size:14.5px}
+  .plan li.ideas div div{position:relative;padding-left:12px}.plan li.ideas div div:before{content:"·";position:absolute;left:1px;font-weight:700}
   .plan li span{font:500 10.5px/1.9 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   .meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:13px;color:var(--ink-2)}
   .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:var(--soft)}
@@ -219,7 +220,7 @@ LEGS.forEach(leg => {
         <div>
           <h3>${esc(d.title)}</h3>
           ${d.lede ? `<p class="lede">${esc(d.lede)}</p>` : ""}
-          <ul class="plan">${d.plan.map(([w, t]) => `<li><span>${esc(w)}</span><div>${esc(t)}</div></li>`).join("")}</ul>
+          <ul class="plan">${d.plan.map(([w, t]) => `<li><span>${esc(w)}</span><div>${esc(t)}</div></li>`).join("")}${(d.ideas || []).length ? `<li class="ideas"><span>Ideas</span><div>${d.ideas.map(t => `<div>${esc(t)}</div>`).join("")}</div></li>` : ""}</ul>
           <div class="meta"><span class="chip">${ICON_MOVE}${esc(d.move)}</span></div>
           ${d.tip ? `<p class="tip">${esc(d.tip)}</p>` : ""}
           ${picsHTML(d)}

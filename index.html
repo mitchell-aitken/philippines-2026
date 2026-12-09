@@ -100,6 +100,7 @@
   .pop p{margin:0 0 10px;color:var(--ink-2);font-size:13.5px}
   .pop ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
   .pop li{display:grid;grid-template-columns:74px 1fr;gap:8px;font-size:13px}
+  .pop li.ideas div div{position:relative;padding-left:11px}.pop li.ideas div div:before{content:"·";position:absolute;left:1px;font-weight:700}
   .pop li span{font:500 10px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   .facts{border-top:1px solid var(--line);padding-top:10px;margin-bottom:12px;display:grid;gap:8px;font-size:12.5px;color:var(--ink-2)}
   .facts b{font:500 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:3px}
@@ -274,7 +275,7 @@ function popupHTML(d) {
     <h3>${esc(d.title)}</h3>
     ${picsHTML(d)}
     ${d.lede ? `<p>${esc(d.lede)}</p>` : ""}
-    <ul>${d.plan.map(([w, t]) => `<li><span>${esc(w)}</span>${esc(t)}</li>`).join("")}</ul>
+    <ul>${d.plan.map(([w, t]) => `<li><span>${esc(w)}</span>${esc(t)}</li>`).join("")}${(d.ideas || []).length ? `<li class="ideas"><span>Ideas</span><div>${d.ideas.map(t => `<div>${esc(t)}</div>`).join("")}</div></li>` : ""}</ul>
     <div class="facts">
       <div><b>Getting around</b>${esc(d.move)}</div>
       <div><b>Sleeping</b>${esc(stayText(d.stay, d))}</div>
