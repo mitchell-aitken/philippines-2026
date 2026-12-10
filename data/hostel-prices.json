@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25T22:29:33.524Z",
+  "updated": "2026-12-10T04:07:52.338Z",
   "currency": "CAD",
   "source": "Google Hotels via SerpApi",
   "hostels": {
@@ -98,7 +98,7 @@
         ],
         "checked": "2026-11-11T20:11:03.503Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:33.791Z"
+        "lastErrorAt": "2026-12-10T04:07:52.442Z"
       }
     },
     "kokosnuss": {
@@ -232,7 +232,9 @@
             "perNight": 90
           }
         ],
-        "checked": "2026-11-25T22:29:35.732Z"
+        "checked": "2026-11-25T22:29:35.732Z",
+        "lastError": "`check_in_date` cannot be in the past.",
+        "lastErrorAt": "2026-12-10T04:07:52.473Z"
       }
     },
     "palms-cove": {
@@ -392,7 +394,7 @@
         ],
         "checked": "2026-11-11T20:11:09.871Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:35.911Z"
+        "lastErrorAt": "2026-12-10T04:07:52.504Z"
       }
     },
     "stefanie-grace": {
@@ -716,7 +718,7 @@
         ],
         "checked": "2026-11-11T20:11:11.930Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:35.995Z"
+        "lastErrorAt": "2026-12-10T04:07:52.517Z"
       }
     },
     "fox-firefly": {
@@ -731,7 +733,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:14.352Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:36.257Z"
+        "lastErrorAt": "2026-12-10T04:07:52.562Z"
       }
     },
     "lagoon-coron": {
@@ -991,7 +993,9 @@
             "perNight": 143
           }
         ],
-        "checked": "2026-11-25T22:29:37.798Z"
+        "checked": "2026-11-25T22:29:37.798Z",
+        "lastError": "`check_in_date` cannot be in the past.",
+        "lastErrorAt": "2026-12-10T04:07:52.603Z"
       }
     },
     "fernvale": {
@@ -1117,7 +1121,9 @@
             "perNight": 171
           }
         ],
-        "checked": "2026-11-25T22:29:40.583Z"
+        "checked": "2026-11-25T22:29:40.583Z",
+        "lastError": "`check_in_date` cannot be in the past.",
+        "lastErrorAt": "2026-12-10T04:07:52.639Z"
       }
     },
     "la-natura": {
@@ -1129,7 +1135,9 @@
           "La Natura Resort Busuanga"
         ],
         "saw": [],
-        "checked": "2026-11-25T22:29:44.601Z"
+        "checked": "2026-11-25T22:29:44.601Z",
+        "lastError": "`check_in_date` cannot be in the past.",
+        "lastErrorAt": "2026-12-10T04:07:52.685Z"
       }
     },
     "calathea": {
@@ -1168,7 +1176,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:27.421Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:44.882Z"
+        "lastErrorAt": "2026-12-10T04:07:52.729Z"
       }
     },
     "happiness": {
@@ -1183,7 +1191,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:31.316Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:44.969Z"
+        "lastErrorAt": "2026-12-10T04:07:52.743Z"
       }
     },
     "water-forest": {
@@ -1195,7 +1203,7 @@
         "saw": [],
         "checked": "2026-11-11T20:11:32.608Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:45.058Z"
+        "lastErrorAt": "2026-12-10T04:07:52.757Z"
       }
     },
     "bathala": {
@@ -1266,7 +1274,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:35.755Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:45.142Z"
+        "lastErrorAt": "2026-12-10T04:07:52.773Z"
       }
     },
     "henann-alona": {
@@ -1406,7 +1414,7 @@
         ],
         "checked": "2026-11-11T20:11:37.602Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:45.240Z"
+        "lastErrorAt": "2026-12-10T04:07:52.787Z"
       }
     },
     "bluewater-panglao": {
@@ -1504,7 +1512,7 @@
         ],
         "checked": "2026-11-11T20:11:38.645Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-11-25T22:29:45.325Z"
+        "lastErrorAt": "2026-12-10T04:07:52.801Z"
       }
     }
   },
