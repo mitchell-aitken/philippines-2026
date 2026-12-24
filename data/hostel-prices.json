@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T04:07:52.338Z",
+  "updated": "2026-12-24T19:30:19.642Z",
   "currency": "CAD",
   "source": "Google Hotels via SerpApi",
   "hostels": {
@@ -98,7 +98,7 @@
         ],
         "checked": "2026-11-11T20:11:03.503Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.442Z"
+        "lastErrorAt": "2026-12-24T19:30:19.810Z"
       }
     },
     "kokosnuss": {
@@ -234,7 +234,7 @@
         ],
         "checked": "2026-11-25T22:29:35.732Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.473Z"
+        "lastErrorAt": "2026-12-24T19:30:19.852Z"
       }
     },
     "palms-cove": {
@@ -394,7 +394,7 @@
         ],
         "checked": "2026-11-11T20:11:09.871Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.504Z"
+        "lastErrorAt": "2026-12-24T19:30:19.898Z"
       }
     },
     "stefanie-grace": {
@@ -718,7 +718,7 @@
         ],
         "checked": "2026-11-11T20:11:11.930Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.517Z"
+        "lastErrorAt": "2026-12-24T19:30:19.915Z"
       }
     },
     "fox-firefly": {
@@ -733,7 +733,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:14.352Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.562Z"
+        "lastErrorAt": "2026-12-24T19:30:19.992Z"
       }
     },
     "lagoon-coron": {
@@ -995,7 +995,7 @@
         ],
         "checked": "2026-11-25T22:29:37.798Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.603Z"
+        "lastErrorAt": "2026-12-24T19:30:20.075Z"
       }
     },
     "fernvale": {
@@ -1123,7 +1123,7 @@
         ],
         "checked": "2026-11-25T22:29:40.583Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.639Z"
+        "lastErrorAt": "2026-12-24T19:30:20.112Z"
       }
     },
     "la-natura": {
@@ -1137,7 +1137,7 @@
         "saw": [],
         "checked": "2026-11-25T22:29:44.601Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.685Z"
+        "lastErrorAt": "2026-12-24T19:30:20.175Z"
       }
     },
     "calathea": {
@@ -1176,7 +1176,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:27.421Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.729Z"
+        "lastErrorAt": "2026-12-24T19:30:20.235Z"
       }
     },
     "happiness": {
@@ -1191,7 +1191,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:31.316Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.743Z"
+        "lastErrorAt": "2026-12-24T19:30:20.254Z"
       }
     },
     "water-forest": {
@@ -1203,7 +1203,7 @@
         "saw": [],
         "checked": "2026-11-11T20:11:32.608Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.757Z"
+        "lastErrorAt": "2026-12-24T19:30:20.272Z"
       }
     },
     "bathala": {
@@ -1274,7 +1274,7 @@
         "rawRooms": [],
         "checked": "2026-11-11T20:11:35.755Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.773Z"
+        "lastErrorAt": "2026-12-24T19:30:20.290Z"
       }
     },
     "henann-alona": {
@@ -1414,7 +1414,7 @@
         ],
         "checked": "2026-11-11T20:11:37.602Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.787Z"
+        "lastErrorAt": "2026-12-24T19:30:20.308Z"
       }
     },
     "bluewater-panglao": {
@@ -1512,7 +1512,7 @@
         ],
         "checked": "2026-11-11T20:11:38.645Z",
         "lastError": "`check_in_date` cannot be in the past.",
-        "lastErrorAt": "2026-12-10T04:07:52.801Z"
+        "lastErrorAt": "2026-12-24T19:30:20.329Z"
       }
     }
   },
